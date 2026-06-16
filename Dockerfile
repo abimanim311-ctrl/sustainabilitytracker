@@ -1,5 +1,5 @@
 # Stage 1: Build the application using Maven
-FROM maven:3.8.8-openjdk-11 AS build
+FROM maven:3.8.8-eclipse-temurin-11 AS build
 WORKDIR /app
 COPY pom.xml .
 # Download dependencies first (cached layer)
@@ -8,7 +8,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests -B
 
 # Stage 2: Create the production runtime image
-FROM openjdk:11-jre-slim
+FROM eclipse-temurin:11-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
