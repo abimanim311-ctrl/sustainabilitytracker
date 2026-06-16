@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoFootprint Tracker - Measure & Reduce Your Carbon Footprint</title>
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom Premium Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Chart.js CDN for visual representation -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Premium Leaf SVG -->
+          <svg viewBox="0 0 24 24">
+            <path d="M17.0001 7.99998C15.9001 5.99998 13.9001 4.5 11.5001 4.09998C8.50012 3.59998 5.70012 5.09998 4.60012 7.79998C3.50012 10.5 4.50012 13.6 6.90012 15.1C7.10012 15.2 7.40012 15.1 7.50012 14.9C7.60012 14.7 7.50012 14.4 7.30012 14.3C5.30012 13.1 4.50012 10.4 5.50012 8.09998C6.40012 5.79998 8.80012 4.49998 11.3001 4.99998C13.3001 5.39998 15.0001 6.59998 15.9001 8.29998C16.2001 8.89998 16.7001 10.3 15.5001 11.8C14.7001 12.8 13.5001 13.2 11.9001 13C10.7001 12.9 9.80012 12.1 9.50012 11C9.20012 9.9 9.80012 8.79998 10.8001 8.29998C11.5001 7.99998 12.2001 8.09998 12.8001 8.49998C13.0001 8.59998 13.3001 8.59998 13.4001 8.39998C13.5001 8.19998 13.5001 7.89998 13.3001 7.79998C12.5001 7.29998 11.5001 7.19998 10.5001 7.59998C9.10012 8.19998 8.20012 9.7 8.60012 11.2C9.00012 12.8 10.3001 13.9 12.0001 14C12.3001 14 12.5001 14 12.8001 14C14.7001 14 16.3001 13.3 17.3001 12C18.8001 10.1 18.2001 8.69998 17.0001 7.99998Z"/>
+            <path d="M12.0001 14C12.0001 14 8.00012 17 6.00012 20C5.80012 20.3 5.90012 20.7 6.20012 20.9C6.30012 20.9 6.40012 21 6.50012 21C6.70012 21 6.90012 20.9 7.00012 20.7C8.70012 18.1 12.0001 15.4 12.0001 15.4C12.2001 15.2 12.2001 14.8 12.0001 14.6C11.9001 14.4 11.7001 14.4 11.5001 14.4C11.6001 14.2 11.8001 14.1 12.0001 14Z"/>
+          </svg>
+        </div>
+        <!-- Standard background-clip property defined for compatibility -->
+        <h1 style="background: linear-gradient(to right, #ffffff, #a7f3d0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">EcoTracker</h1>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <button>
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="9" rx="1"/>
+              <rect x="14" y="3" width="7" height="5" rx="1"/>
+              <rect x="14" y="12" width="7" height="9" rx="1"/>
+              <rect x="3" y="16" width="7" height="5" rx="1"/>
+            </svg>
+            Dashboard
+          </button>
+        </li>
+        <li class="nav-item" data-tab="calculator">
+          <button>
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="9" y1="18" x2="15" y2="18" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="10" x2="16" y2="10" />
+              <line x1="8" y1="14" x2="16" y2="14" />
+            </svg>
+            Footprint Calculator
+          </button>
+        </li>
+        <li class="nav-item" data-tab="recommendations">
+          <button>
+            <svg viewBox="0 0 24 24">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            Improvement Plan
+          </button>
+        </li>
+        <li class="nav-item" data-tab="history">
+          <button>
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Calculation Logs
+          </button>
+        </li>
+        <li class="nav-item" data-tab="reports">
+          <button>
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            Detailed Report
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-info" style="margin-bottom: 1rem;">
+          <div class="user-avatar" id="user-avatar-display">EA</div>
+          <div class="user-details">
+            <h4 id="user-email-display" style="font-size: 0.8rem; word-break: break-all;">Eco Warrior</h4>
+            <p>Carbon Level: Active</p>
+          </div>
+        </div>
+        <button class="btn btn-danger" id="btnLogout" style="width: 100%; padding: 0.5rem; font-size: 0.85rem;">Log Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      <!-- DASHBOARD TAB -->
+      <section id="dashboard" class="tab-content active">
+        <div class="page-header">
+          <h2>Eco Dashboard</h2>
+          <p>Welcome back! Monitor your carbon footprint metrics and tracked progress.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Metric: Total Footprint -->
+          <div class="card metric-card">
+            <div class="metric-icon co2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg>
+            </div>
+            <div class="metric-info">
+              <h3>Carbon Footprint</h3>
+              <div class="metric-value">
+                <span id="dash-co2-val">0.0</span>
+                <span class="metric-unit">t CO₂e/yr</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metric: Targets -->
+          <div class="card metric-card">
+            <div class="metric-icon target">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <div class="metric-info">
+              <h3>Target Difference</h3>
+              <div class="metric-value">
+                <span id="dash-target-val">0%</span>
+                <span class="metric-unit" id="dash-target-label">vs US Avg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metric: Active Goals -->
+          <div class="card metric-card">
+            <div class="metric-icon commits">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="metric-info">
+              <h3>Goals Committed</h3>
+              <div class="metric-value">
+                <span id="dash-commits-count">0</span>
+                <span class="metric-unit">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart: Category Breakdown -->
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Footprint Breakdown</h3>
+                <span class="card-subtitle">Emissions by category</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart: History Trend -->
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Footprint Trend</h3>
+                <span class="card-subtitle">Track your audit history</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Equivalents Benchmark Card -->
+          <div class="card equiv-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Environmental Equivalents</h3>
+                <span class="card-subtitle">Understand what your carbon numbers represent annually</span>
+              </div>
+            </div>
+            <div class="equiv-grid">
+              <div class="equiv-item">
+                <div class="equiv-icon-wrapper">🌳</div>
+                <h4 id="equiv-trees">0</h4>
+                <p>Trees required to absorb it</p>
+              </div>
+              <div class="equiv-item">
+                <div class="equiv-icon-wrapper">🚗</div>
+                <h4 id="equiv-miles">0</h4>
+                <p>Miles driven in average car</p>
+              </div>
+              <div class="equiv-item">
+                <div class="equiv-icon-wrapper">💡</div>
+                <h4 id="equiv-bulbs">0</h4>
+                <p>LED bulbs run for a year</p>
+              </div>
+              <div class="equiv-item">
+                <div class="equiv-icon-wrapper">🗑️</div>
+                <h4 id="equiv-trash">0</h4>
+                <p>Garbage bags of waste sent to landfills</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALCULATOR TAB -->
+      <section id="calculator" class="tab-content">
+        <div class="page-header">
+          <h2>Carbon Calculator</h2>
+          <p>Complete the fields below to estimate your annual greenhouse gas emissions.</p>
+        </div>
+
+        <div class="card calc-container">
+          <!-- Wizard Step Indicator -->
+          <div class="step-indicator">
+            <div class="step-progress-bar" id="stepProgressBar"></div>
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-dot" data-step="4">4</div>
+          </div>
+
+          <!-- Step Form Container -->
+          <form id="calculatorForm" novalidate>
+            <!-- STEP 1: Transportation -->
+            <div class="calc-step active" data-step="1">
+              <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 1: Transportation</h3>
+              
+              <!-- Vehicle Fuel Type Selection -->
+              <div class="form-group">
+                <label>Primary Vehicle Type
+                  <span>Select the type of car you drive most frequently.</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card selected">
+                    <input type="radio" name="vehicleType" value="petrol" checked>
+                    <span class="option-icon">⛽</span>
+                    <h5>Petrol Car</h5>
+                    <p>Standard fuel</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="vehicleType" value="diesel">
+                    <span class="option-icon">🚙</span>
+                    <h5>Diesel Car</h5>
+                    <p>Heavy fuel</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="vehicleType" value="hybrid">
+                    <span class="option-icon">🔌</span>
+                    <h5>Hybrid Car</h5>
+                    <p>Gas/Electric mix</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="vehicleType" value="electric">
+                    <span class="option-icon">⚡</span>
+                    <h5>Electric Car</h5>
+                    <p>Zero direct emissions</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="vehicleType" value="none">
+                    <span class="option-icon">🚲</span>
+                    <h5>No Car</h5>
+                    <p>Walk, cycle, transit</p>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Car Mileage Slider -->
+              <div class="form-group" id="mileageGroup">
+                <label for="carMileage">Annual Car Mileage
+                  <span>How many miles do you drive your primary vehicle in a year?</span>
+                </label>
+                <div class="slider-container">
+                  <input type="range" id="carMileage" name="carMileage" min="0" max="30000" step="500" value="8000">
+                  <span class="slider-val" id="carMileageVal">8,000<span class="slider-unit">mi</span></span>
+                </div>
+              </div>
+
+              <!-- Public Transport Slider -->
+              <div class="form-group">
+                <label for="publicTransit">Public Transportation
+                  <span>How many miles do you travel by train, subway, or bus per week?</span>
+                </label>
+                <div class="slider-container">
+                  <input type="range" id="publicTransit" name="publicTransit" min="0" max="300" step="10" value="20">
+                  <span class="slider-val" id="publicTransitVal">20<span class="slider-unit">mi/wk</span></span>
+                </div>
+              </div>
+
+              <!-- Flights Fields -->
+              <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div>
+                  <label for="shortFlights">Short-Haul Flights (under 3h)
+                    <span>Round trips taken per year</span>
+                  </label>
+                  <input type="number" id="shortFlights" name="shortFlights" class="input-control" min="0" max="50" value="2">
+                </div>
+                <div>
+                  <label for="longFlights">Long-Haul Flights (over 3h)
+                    <span>Round trips taken per year</span>
+                  </label>
+                  <input type="number" id="longFlights" name="longFlights" class="input-control" min="0" max="30" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Home Energy -->
+            <div class="calc-step" data-step="2">
+              <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 2: Home Energy</h3>
+
+              <!-- Electricity Usage slider -->
+              <div class="form-group">
+                <label for="electricity">Electricity Usage
+                  <span>Estimated monthly electricity consumption.</span>
+                </label>
+                <div class="slider-container">
+                  <input type="range" id="electricity" name="electricity" min="0" max="1500" step="50" value="400">
+                  <span class="slider-val" id="electricityVal">400<span class="slider-unit">kWh</span></span>
+                </div>
+              </div>
+
+              <!-- Clean energy Tariff toggle -->
+              <div class="form-group">
+                <label>Renewable Power Subscription
+                  <span>Do you source electricity from solar, wind, or low-carbon utilities?</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card selected">
+                    <input type="radio" name="cleanEnergy" value="no" checked>
+                    <span class="option-icon">🔌</span>
+                    <h5>Standard Tariff</h5>
+                    <p>Default grid mix</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="cleanEnergy" value="yes">
+                    <span class="option-icon">☀️</span>
+                    <h5>Green Energy</h5>
+                    <p>100% renewable plan</p>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Natural Gas Usage Slider -->
+              <div class="form-group">
+                <label for="gas">Natural Gas / Heating
+                  <span>Estimated monthly gas usage or heating energy.</span>
+                </label>
+                <div class="slider-container">
+                  <input type="range" id="gas" name="gas" min="0" max="800" step="20" value="150">
+                  <span class="slider-val" id="gasVal">150<span class="slider-unit">kWh</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Diet & Food -->
+            <div class="calc-step" data-step="3">
+              <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 3: Diet & Food</h3>
+
+              <!-- Diet options grid -->
+              <div class="form-group">
+                <label>Dietary Style
+                  <span>Select the profile that fits your food habits.</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card">
+                    <input type="radio" name="diet" value="heavy-meat">
+                    <span class="option-icon">🥩</span>
+                    <h5>Heavy Meat</h5>
+                    <p>Daily beef/pork/lamb</p>
+                  </label>
+                  <label class="option-card selected">
+                    <input type="radio" name="diet" value="average" checked>
+                    <span class="option-icon">🍗</span>
+                    <h5>Mixed / Average</h5>
+                    <p>Moderate meat & poultry</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="diet" value="vegetarian">
+                    <span class="option-icon">🍳</span>
+                    <h5>Vegetarian</h5>
+                    <p>No meat, includes dairy/eggs</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="diet" value="vegan">
+                    <span class="option-icon">🌱</span>
+                    <h5>Vegan</h5>
+                    <p>Strictly plant-based</p>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Organic selection -->
+              <div class="form-group">
+                <label>Local / Organic Sourcing
+                  <span>How much of your grocery purchase is locally sourced or organic?</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card selected">
+                    <input type="radio" name="localFood" value="little" checked>
+                    <span class="option-icon">🛒</span>
+                    <h5>Standard / Imported</h5>
+                    <p>Supermarket default</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="localFood" value="mostly">
+                    <span class="option-icon">🏡</span>
+                    <h5>Mostly Local</h5>
+                    <p>Frequent farmers markets</p>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: Consumption & Waste -->
+            <div class="calc-step" data-step="4">
+              <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Step 4: Consumption & Waste</h3>
+
+              <!-- Shopping habits -->
+              <div class="form-group">
+                <label>Shopping Frequency (New Goods)
+                  <span>Frequency of purchasing electronics, furniture, new clothes, etc.</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card">
+                    <input type="radio" name="shopping" value="minimalist">
+                    <span class="option-icon">📦</span>
+                    <h5>Minimalist</h5>
+                    <p>Only essentials, thrift/reused</p>
+                  </label>
+                  <label class="option-card selected">
+                    <input type="radio" name="shopping" value="average" checked>
+                    <span class="option-icon">🛍️</span>
+                    <h5>Average</h5>
+                    <p>Occasional new purchases</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="shopping" value="heavy">
+                    <span class="option-icon">💎</span>
+                    <h5>Heavy Consumer</h5>
+                    <p>Frequent new goods/tech</p>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Recycling level -->
+              <div class="form-group">
+                <label>Recycling Behavior
+                  <span>What percentage of recyclable materials (paper, plastics, metal) do you recycle?</span>
+                </label>
+                <div class="options-grid">
+                  <label class="option-card">
+                    <input type="radio" name="recycling" value="none">
+                    <span class="option-icon">🗑️</span>
+                    <h5>None / Limited</h5>
+                    <p>Send all to trash bin</p>
+                  </label>
+                  <label class="option-card selected">
+                    <input type="radio" name="recycling" value="some" checked>
+                    <span class="option-icon">♻️</span>
+                    <h5>Some / Average</h5>
+                    <p>Recycle paper/cans only</p>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="recycling" value="all">
+                    <span class="option-icon">🌍</span>
+                    <h5>Comprehensive</h5>
+                    <p>Strict sort, compost organic</p>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wizard Buttons -->
+            <div class="form-navigation">
+              <button type="button" class="btn btn-secondary" id="btnPrev" disabled>Back</button>
+              <button type="button" class="btn btn-primary" id="btnNext">Next Step</button>
+              <button type="submit" class="btn btn-primary" id="btnSubmit" style="display: none;">Save & Calculate</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- RECOMMENDATIONS TAB -->
+      <section id="recommendations" class="tab-content">
+        <div class="page-header">
+          <h2>Improvement Plan</h2>
+          <p>Commit to sustainable actions to reduce your footprint. Your dynamic impact will adjust below.</p>
+        </div>
+
+        <div class="suggestion-layout">
+          <!-- Action suggestions checklist -->
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem;">Suggested Actions</h3>
+            <div class="actions-list" id="actionsList">
+              <!-- Dynamically populated actions -->
+            </div>
+          </div>
+
+          <!-- Commitments Tracker Sidebar -->
+          <div class="card commit-summary-card">
+            <div class="card-header">
+              <h3 class="card-title" style="font-size: 1.1rem;">My Commitment Goal</h3>
+            </div>
+            
+            <div class="commit-total-reduction">
+              <div class="reduction-number" id="reductionNumber">0.0</div>
+              <div class="reduction-unit">Tons CO₂e Savings / Year</div>
+            </div>
+
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;">Committed Items</h4>
+            <ul class="committed-goals-list" id="committedGoalsList">
+              <li class="committed-goal-item" id="no-commits-placeholder">
+                <svg viewBox="0 0 24 24" style="stroke: var(--text-muted);"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                No active commitments. Check options on the left to commit.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY TAB -->
+      <section id="history" class="tab-content">
+        <div class="page-header">
+          <h2>Calculation Logs</h2>
+          <p>Review and manage your past carbon calculations.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Saved Submissions</h3>
+            <button class="btn btn-danger" id="btnClearHistory" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Clear All logs</button>
+          </div>
+          <div class="history-table-wrapper">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Audit Date</th>
+                  <th>Transport (t)</th>
+                  <th>Home (t)</th>
+                  <th>Diet (t)</th>
+                  <th>Waste (t)</th>
+                  <th>Total Carbon</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Log rows dynamically injected -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS TAB -->
+      <section id="reports" class="tab-content">
+        <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2>Detailed Audit Report</h2>
+            <p>Generate a professional-grade summary of your carbon analysis.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary pulse-green" id="btnPrintReport">Print / Export PDF</button>
+          </div>
+        </div>
+
+        <!-- Print-styled Document Box -->
+        <div class="report-view" id="reportView">
+          <div class="report-header">
+            <div class="report-title">
+              <h2>Eco-Audit Report</h2>
+              <p>Personal Carbon Footprint & Reduction Assessment</p>
+            </div>
+            <div class="report-meta">
+              <p><strong>Report Date:</strong> <span id="report-date">-</span></p>
+              <p><strong>Assessed For:</strong> Eco Warrior</p>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <h3 class="report-section-title">1. Executive Carbon Summary</h3>
+            <div class="report-summary-boxes">
+              <div class="report-box">
+                <h4>Calculated Footprint</h4>
+                <div class="value"><span id="report-co2-total">0.0</span> <span>t CO₂e</span></div>
+              </div>
+              <div class="report-box">
+                <h4>Committed Reductions</h4>
+                <div class="value" style="color: #10b981;"><span id="report-co2-savings">0.0</span> <span>t CO₂e</span></div>
+              </div>
+              <div class="report-box">
+                <h4>Optimized Trajectory</h4>
+                <div class="value" style="color: #0ea5e9;"><span id="report-co2-optimized">0.0</span> <span>t CO₂e</span></div>
+              </div>
+            </div>
+            <p>Based on your current logged footprint of <strong><span id="report-statement-total">0.0</span> tons of CO₂ equivalent per year</strong>, your emissions are <strong><span id="report-avg-compare">higher than</span></strong> the national average. By committing to action items, you can lower your total environmental footprint to <strong><span id="report-statement-optimized">0.0</span> t CO₂e/yr</strong>.</p>
+          </div>
+
+          <div class="report-breakdown-row">
+            <div class="report-section" style="margin-bottom: 0;">
+              <h3 class="report-section-title">2. Category Breakdown</h3>
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th style="text-align: right;">Carbon Contribution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>🚗 Transportation</td>
+                    <td style="text-align: right;"><span id="report-tbl-transport">0.0</span> t CO₂e</td>
+                  </tr>
+                  <tr>
+                    <td>🏠 Home Energy</td>
+                    <td style="text-align: right;"><span id="report-tbl-energy">0.0</span> t CO₂e</td>
+                  </tr>
+                  <tr>
+                    <td>🍗 Food & Diet</td>
+                    <td style="text-align: right;"><span id="report-tbl-diet">0.0</span> t CO₂e</td>
+                  </tr>
+                  <tr>
+                    <td>🗑️ Consumption & Waste</td>
+                    <td style="text-align: right;"><span id="report-tbl-waste">0.0</span> t CO₂e</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>Total Footprint</td>
+                    <td style="text-align: right;"><span id="report-tbl-total">0.0</span> t CO₂e/yr</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mini chart context inside printable area -->
+            <div class="report-section" style="margin-bottom: 0; display: flex; flex-direction: column;">
+              <h3 class="report-section-title">3. Visual Distribution</h3>
+              <div class="report-visual-chart">
+                <canvas id="reportChart" style="max-height: 180px; max-width: 180px;"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-section">
+            <h3 class="report-section-title">4. Committed Improvement Measures</h3>
+            <div class="report-tips-list" id="reportCommittedList">
+              <!-- Dynamically populated committed actions -->
+              <div class="report-tip-item">
+                <span class="report-tip-bullet">•</span>
+                <p style="color: #64748b; font-style: italic;">No committed goals selected yet. Visit the Improvement Plan to select goals.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-footer">
+            <p>EcoTracker assessment report generated on the user's local terminal. Carbon estimations use average EPA and DEFRA emissions coefficients.</p>
+            <p>www.ecofootprint-tracker.local</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Authentication Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="brand" style="justify-content: center; margin-bottom: 2rem;">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M17.0001 7.99998C15.9001 5.99998 13.9001 4.5 11.5001 4.09998C8.50012 3.59998 5.70012 5.09998 4.60012 7.79998C3.50012 10.5 4.50012 13.6 6.90012 15.1C7.10012 15.2 7.40012 15.1 7.50012 14.9C7.60012 14.7 7.50012 14.4 7.30012 14.3C5.30012 13.1 4.50012 10.4 5.50012 8.09998C6.40012 5.79998 8.80012 4.49998 11.3001 4.99998C13.3001 5.39998 15.0001 6.59998 15.9001 8.29998C16.2001 8.89998 16.7001 10.3 15.5001 11.8C14.7001 12.8 13.5001 13.2 11.9001 13C10.7001 12.9 9.80012 12.1 9.50012 11C9.20012 9.9 9.80012 8.79998 10.8001 8.29998C11.5001 7.99998 12.2001 8.09998 12.8001 8.49998C13.0001 8.59998 13.3001 8.59998 13.4001 8.39998C13.5001 8.19998 13.5001 7.89998 13.3001 7.79998C12.5001 7.29998 11.5001 7.19998 10.5001 7.59998C9.10012 8.19998 8.20012 9.7 8.60012 11.2C9.00012 12.8 10.3001 13.9 12.0001 14C12.3001 14 12.5001 14 12.8001 14C14.7001 14 16.3001 13.3 17.3001 12C18.8001 10.1 18.2001 8.69998 17.0001 7.99998Z"/>
+          </svg>
+        </div>
+        <!-- Standard background-clip property defined for compatibility -->
+        <h1 style="background: linear-gradient(to right, #ffffff, #a7f3d0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">EcoTracker</h1>
+      </div>
+      
+      <!-- Login View -->
+      <div id="loginView">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Welcome Back</h2>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-bottom: 1.5rem;">Sign in to track your carbon footprint metrics</p>
+        
+        <div id="loginError" class="auth-error-banner" style="display: none; padding: 0.75rem 1rem; background-color: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.25); color: var(--danger); border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem; text-align: center;"></div>
+        
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="input-control" placeholder="name@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="input-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign In</button>
+        </form>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; text-align: center; color: var(--text-secondary);">
+          Don't have an account? <a href="#" id="showRegisterLink" style="color: var(--primary); font-weight: 600; text-decoration: none;">Create one</a>
+        </p>
+      </div>
+
+      <!-- Register View -->
+      <div id="registerView" style="display: none;">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Join EcoTracker</h2>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; text-align: center; margin-bottom: 1.5rem;">Create a secure account to track calculations online</p>
+        
+        <div id="registerError" class="auth-error-banner" style="display: none; padding: 0.75rem 1rem; background-color: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.25); color: var(--danger); border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem; text-align: center;"></div>
+        
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+            <input type="email" id="registerEmail" class="input-control" placeholder="name@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" class="input-control" placeholder="Min 6 characters" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label for="registerConfirmPassword">Confirm Password</label>
+            <input type="password" id="registerConfirmPassword" class="input-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign Up</button>
+        </form>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; text-align: center; color: var(--text-secondary);">
+          Already have an account? <a href="#" id="showLoginLink" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
